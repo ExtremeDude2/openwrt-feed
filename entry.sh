@@ -25,7 +25,7 @@ setup() {
     [ -f $SDK_FILE ] || download
 
     # check that download tar matches expected checksum
-    if [ -n "$SDK_SUM" && "$(sha256sum $SDK_FILE | awk '{print $1}')" != "$SDK_SUM" ]; then
+    if [ "$(sha256sum $SDK_FILE | awk '{print $1}')" != $SDK_SUM ]; then
        echo "$SDK_FILE does not match sha256 signature"
        exit 1
     fi
