@@ -3,16 +3,16 @@
 # Can also be set to archive
 SERVER="downloads"
 BUILD_DIR='../openwrt-build'
-VERSION="24.10.4"
+VERSION="25.12.6"
 ARCH="x86"
 PLATFORM="64"
-COMPILER="gcc-13.3.0_musl"
+COMPILER="gcc-14.3.0_musl"
 mkdir "$BUILD_DIR"
 
 # UPDATE ME! x86_64 release
 # Release Page: https://downloads.openwrt.org/releases/
 SDK_URL="https://${SERVER}.openwrt.org/releases/${VERSION}/targets/${ARCH}/${PLATFORM}/openwrt-sdk-${VERSION}-${ARCH}-${PLATFORM}_${COMPILER}.Linux-x86_64.tar.zst"
-SDK_SUM=229e871f734a2cee5ce3ad6a3e98d3836b0899bfdeaea4d9c2c5cc7b1fce1407
+SDK_SUM=1864152619092e781fa36a401960c8e9ae42d6a364c44ee5f0b197ca5f3c0fcc
 SDK_FILE=$(basename $SDK_URL)
 
 download() {
