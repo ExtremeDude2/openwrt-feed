@@ -37,7 +37,7 @@ setup() {
     cd $(basename $SDK_FILE .tar.zst)
     
     cp feeds.conf.default feeds.conf
-    echo "src-link pyther /src" >> feeds.conf
+    echo "src-link pyther $(dirname -- "$( readlink -f -- "$0"; )";)" >> feeds.conf
     ./scripts/feeds update -a
     ./scripts/feeds install -a
 
