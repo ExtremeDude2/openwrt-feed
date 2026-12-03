@@ -46,6 +46,11 @@ setup() {
     sed -i 's/CONFIG_SIGNED_PACKAGES=y/CONFIG_SIGNED_PACKAGES=n/' .config
 }
 
+# WSL fix https://askubuntu.com/a/1426882
+if [ $(grep -i microsoft /proc/version) ]; then
+    export PATH=$(echo $PATH | tr ":" "\n" | grep -v "/mnt/c" | paste -sd ":")
+fi
+
 if [ ! -d $BUILD_DIR ]; then
    echo "$BUILD_DIR does not exist, did you remember to bind mount it?"
    exit 1
