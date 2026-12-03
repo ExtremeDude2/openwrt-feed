@@ -2,7 +2,7 @@
 
 # Can also be set to archive
 SERVER="downloads"
-BUILD_DIR='build'
+BUILD_DIR='../openwrt-build'
 VERSION="24.10.4"
 ARCH="x86"
 PLATFORM="64"
